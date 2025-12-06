@@ -1,0 +1,113 @@
+TaskFlow - Distributed Task Queue & Job Scheduler System
+========================================================
+
+Project Overview
+----------------
+TaskFlow is a distributed task queue and job scheduler system built with the MERN stack (MongoDB, Express, React, Node.js/TypeScript). The system manages job scheduling, worker pool management, and real-time job monitoring through a web dashboard.
+
+Architecture
+------------
+The system consists of three main components:
+
+1. Backend API (Node.js + Express + TypeScript)
+   - RESTful API for job and worker management
+   - WebSocket server for real-time updates
+   - Scheduler engine with job queue
+   - Worker pool manager
+   - MongoDB for persistent storage
+   - Redis for real-time state management
+
+2. Frontend Dashboard (React + TypeScript + Vite)
+   - Real-time job monitoring
+   - Job creation and management UI
+   - Worker status visualization
+   - WebSocket integration for live updates
+
+3. Shared Types (TypeScript)
+   - Common type definitions shared between frontend and backend
+
+Core Components
+---------------
+
+Backend:
+- Scheduler: Manages job queue and assignment to workers
+- Queue: Basic FIFO job queue (can be extended with priority/deadline)
+- WorkerPool: Manages worker registration, heartbeat, and job assignment
+- API Routes: REST endpoints for jobs, workers, and statistics
+- WebSocket: Real-time updates for job and worker status changes
+
+Frontend:
+- Dashboard: Main UI showing statistics, jobs, and workers
+- JobForm: Create new jobs with resource requirements
+- JobList: Display and manage jobs
+- WorkerStatus: Monitor worker availability and capacity
+- WebSocket hooks: Real-time data synchronization
+
+Database Schema
+---------------
+- Jobs: Store job information, status, dependencies, resource requirements
+- Workers: Store worker information, capacity, current job assignment
+
+Key Features
+------------
+- Job creation with priority and resource requirements
+- Worker registration and capacity management
+- Real-time job status updates via WebSocket
+- Basic FIFO job scheduling (extensible)
+- Worker heartbeat monitoring
+- Job cancellation
+- Statistics and monitoring
+
+Technology Stack
+----------------
+- Backend: Node.js 20, Express, TypeScript, MongoDB, Redis, Socket.io
+- Frontend: React 18, TypeScript, Vite
+- Testing: Jest (backend), Vitest (frontend)
+- Containerization: Docker, Docker Compose
+
+Project Structure
+-----------------
+backend/
+  src/
+    api/          - REST API routes
+    config/       - Database and Redis configuration
+    models/       - Mongoose models
+    scheduler/    - Job scheduling logic
+    workers/      - Worker pool management
+    websocket/    - WebSocket server
+    utils/        - Utility functions
+  tests/          - Backend test files
+
+frontend/
+  src/
+    components/   - React components
+    hooks/        - Custom React hooks
+    services/     - API client
+    types/        - TypeScript types
+    utils/        - Utility functions
+  tests/          - Frontend test files
+
+shared/
+  types.ts        - Shared TypeScript types
+
+tasks/
+  task-XX/        - Task directories (task-01 through task-10)
+
+Development
+-----------
+- Backend runs on port 3000
+- Frontend runs on port 5173
+- MongoDB on port 27017
+- Redis on port 6379
+
+Testing
+-------
+Run tests with: ./run_tests.sh <task-id>
+Tests are located in tasks/<task-id>/task_tests.*
+
+Docker
+------
+Build: docker-compose build
+Run: docker-compose up
+Test: docker-compose run app ./run_tests.sh <task-id>
+
